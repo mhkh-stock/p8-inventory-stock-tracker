@@ -59,6 +59,9 @@ inv = wb["Inventory"]
 check("Inventory rows = 49 incl header", inv.max_row == 49, str(inv.max_row))
 check("Inventory has an Excel Table",
       len(inv.tables) == 1 and "InventoryData" in inv.tables)
+check("Inventory table covers A1:N49 (all 48 SKUs)",
+      inv.tables["InventoryData"].ref == "A1:N49",
+      str(inv.tables["InventoryData"].ref))
 check("Stock Value col is a live formula (row 2)",
       inv["L2"].value == "=H2*F2", str(inv["L2"].value))
 check("Margin % col is a live formula (row 2)",
