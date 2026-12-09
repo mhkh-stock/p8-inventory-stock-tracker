@@ -31,6 +31,6 @@ stock list, not from order placement.
 **Proof this service works:** this repo's sample — 48 SKUs across 5
 categories for fictional shop PakStore, total stock value
 PKR 1,162,496, 8 low-stock and 3 out-of-stock items caught by formula
-and listed on a Reorder List totalling PKR 191,760 to order, 35
+and listed on a Reorder List totalling PKR 191,760 to order, 40
 automated checks passing. The sample workbook is the demo the buyer
 sees before ordering.

@@ -40,7 +40,7 @@ Inventory + Reorder List + Movements, 48 SKUs, 5 categories)
 | `data/raw/inventory_SAMPLE.csv` | The 48 SAMPLE SKUs the workbook is built from |
 | `src/generate_sample_data.py` | Generates the sample CSV (deterministic, seed 42) |
 | `src/build_tracker.py` | Builds the workbook: Inventory table, live-formula Dashboard/Reorder List, native chart, Movements log |
-| `src/checks.py` | Data-quality checks as code — 35 checks, all passing |
+| `src/checks.py` | Data-quality checks as code — 40 checks, all passing |
 | `requirements.txt` | Pinned dependency: `openpyxl==3.1.2` (verified with Python 3.12) |
 
 ## How it fits together
@@ -104,9 +104,9 @@ data/raw/inventory_SAMPLE.csv ──▶ src/build_tracker.py ──▶ outputs/i
 | Top SKU by stock value | EL-004 Bluetooth Earbuds, PKR 162,191 |
 | Lowest / highest margin | Cooking Oil 5L, 15.2% / USB Cable 1m, 31.3% |
 | Sample movements | 30 (Oct 2026, log only) |
-| Checks | 35 passing (`python3 src/checks.py`) |
+| Checks | 40 passing (`python3 src/checks.py`) |
 
-Verification: `python3 src/checks.py` (35 checks pass) plus an
+Verification: `python3 src/checks.py` (40 checks pass) plus an
 independent reopen of the workbook — 4 sheets in order (Dashboard,
 Inventory, Reorder List, Movements), Inventory table `InventoryData`
 A1:N49, live formulas in Inventory L/M/N, Dashboard B5–B9 and the

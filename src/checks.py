@@ -64,9 +64,15 @@ check("Inventory table covers A1:N49 (all 48 SKUs)",
       str(inv.tables["InventoryData"].ref))
 check("Stock Value col is a live formula (row 2)",
       inv["L2"].value == "=H2*F2", str(inv["L2"].value))
+check("Stock Value formula on all 48 rows",
+      all(inv[f"L{i}"].value == f"=H{i}*F{i}" for i in range(2, 50)))
 check("Margin % col is a live formula (row 2)",
       isinstance(inv["M2"].value, str) and "(G2-F2)/G2" in inv["M2"].value,
       str(inv["M2"].value))
+check("Margin % formula on all 48 rows",
+      all(isinstance(inv[f"M{i}"].value, str)
+          and inv[f"M{i}"].value == f"=IF(G{i}=0,0,(G{i}-F{i})/G{i})"
+          for i in range(2, 50)))
 check("Status col is a live formula (row 2)",
       isinstance(inv["N2"].value, str) and "OUT OF STOCK" in inv["N2"].value
       and "LOW STOCK" in inv["N2"].value, str(inv["N2"].value))
@@ -93,8 +99,12 @@ check("Reorder List rows = 12 incl header (11 items)",
       rl.max_row == 12, str(rl.max_row))
 check("Reorder List Suggested Qty is RP*2 - Stock (row 2)",
       rl["H2"].value == "=G2*2-F2", str(rl["H2"].value))
+check("Suggested Qty formula on all 11 reorder rows",
+      all(rl[f"H{i}"].value == f"=G{i}*2-F{i}" for i in range(2, 13)))
 check("Reorder List Order Cost is Qty x Cost (row 2)",
       rl["I2"].value == "=H2*E2", str(rl["I2"].value))
+check("Order Cost formula on all 11 reorder rows",
+      all(rl[f"I{i}"].value == f"=H{i}*E{i}" for i in range(2, 13)))
 check("Reorder List row 2 links to first LOW item (GR-002, Inventory row 3)",
       rl["A2"].value == "=Inventory!A3", str(rl["A2"].value))
 check("every Reorder List row links back to Inventory",
@@ -107,6 +117,10 @@ check("Movements rows = 32 (note + header + 30)",
 check("Movements effect col is a live IN/OUT formula",
       isinstance(mv["F3"].value, str) and 'IF(D3="IN"' in mv["F3"].value,
       str(mv["F3"].value))
+check("Movements effect formula on all 30 rows",
+      all(isinstance(mv[f"F{i}"].value, str)
+          and mv[f"F{i}"].value == f'=IF(D{i}="IN",E{i},-E{i})'
+          for i in range(3, 33)))
 check("Movements header states no live running balance",
       "no live running balance" in str(mv["A1"].value).lower())
 print(f"\n{len(fails)} failures" if fails else "\nALL CHECKS PASS")
