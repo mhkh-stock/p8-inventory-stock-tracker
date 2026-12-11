@@ -6,3 +6,8 @@ __pycache__/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Local databases — rebuilt by the scripts, never committed
+*.db
+*.sqlite
+*.sqlite3
